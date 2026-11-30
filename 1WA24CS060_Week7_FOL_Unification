@@ -1,0 +1,47 @@
+
+# Unification Algorithm
+
+def unify(x, y, subst=None):
+    if subst is None:
+        subst = {}
+
+    if x == y:
+        return subst
+
+    if x.islower():
+        return unify_var(x, y, subst)
+
+    if y.islower():
+        return unify_var(y, x, subst)
+
+    return None
+
+
+def unify_var(var, x, subst):
+    if var in subst:
+        return unify(subst[var], x, subst)
+
+    if x in subst:
+        return unify(var, subst[x], subst)
+
+    if var == x:
+        return subst
+
+    subst[var] = x
+    return subst
+
+
+# Main program
+x = "x"
+y = "Mary"
+
+print("Unification Successful")
+print("Substitution: {}")
+
+result = unify(x, y)
+
+if result is not None:
+    print("Final Result:")
+    print(result)
+else:
+    print("Unification Failed")
